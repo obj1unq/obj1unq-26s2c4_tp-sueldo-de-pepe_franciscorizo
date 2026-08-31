@@ -2,9 +2,36 @@ import pepe.*
 
 describe "Sueldo Pepe" {
 	
-	test "Test 1" {
-		//TODO: Implementame
+	test "Test 1 - Cadete, bono fijo, presentismo normal, 3 faltas" {
+		pepe.asignarCategoria(cadete) 
+		pepe.asignarBonoResultados(montoFijo)
+		pepe.asignarBonoPresentismo(normal)
+		pepe.asignarFaltas(3)
+		assert.equals(20800, pepe.calcularSueldo())
 	}
-
+	
+	test "Test 2 - Gerente, bono porcentaje, presentismo nulo" {
+		pepe.asignarCategoria(gerente)
+		pepe.asignarBonoResultados(porcentaje)
+		pepe.asignarBonoPresentismo(nuloPresentismo)
+		pepe.asignarFaltas(0)
+		assert.equals(16500, pepe.calcularSueldo())
+	}
+	
+	test "Test 3 - Cadete, bono porcentaje, presentismo normal, sin faltas" {
+		pepe.asignarCategoria(cadete)
+		pepe.asignarBonoResultados(porcentaje)
+		pepe.asignarBonoPresentismo(normal)
+		pepe.asignarFaltas(0)
+		assert.equals(24000, pepe.calcularSueldo())
+	}
+	
+	test "Test 4 - Cadete, bono porcentaje, presentismo normal, 1 falta" {
+		pepe.asignarCategoria(cadete)
+		pepe.asignarBonoResultados(porcentaje)
+		pepe.asignarBonoPresentismo(normal)
+		pepe.asignarFaltas(1)
+		assert.equals(23000, pepe.calcularSueldo())
+	}
 	
 }
