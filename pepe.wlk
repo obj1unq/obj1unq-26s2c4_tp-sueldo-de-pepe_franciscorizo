@@ -16,10 +16,6 @@ object pepe {
         return tipoDeBono.calcular(categoria.sueldoNeto())
     }
     
-    method bonoPresentismo(tipoDeBono) {
-      return tipoDeBono.calcular(categoria.sueldoNeto(), faltas)
-    }
-    
     method asignarCategoria(nuevaCategoria) {
        categoria = nuevaCategoria
     }
@@ -27,6 +23,10 @@ object pepe {
     method asignarBonoResultados(tipo) {
        tipoBonoResultados = tipo
     }
+    method bonoPresentismo(tipoDeBono) {
+      return tipoDeBono.calcular(categoria.sueldoNeto(), faltas)
+    }
+    
     
     method asignarBonoPresentismo(tipo) {
        tipoBonoPresentismo = tipo
@@ -39,22 +39,26 @@ object pepe {
 }
 
 object moria {
-    var categoria = null 
-        var tipoBonoResultados = null
-  method sueldo(){
-    return self.calcularSueldo() 
-  }
-  method calcularSueldo(){
-    return (categoria.sueldoNeto() * 0.30 ) + self.bonoPorResultados(tipoBonoResultados)
-  }
-      method asignarCategoria(nuevaCategoria) {
-       categoria = nuevaCategoria
+    var categoria = null
+    var tipoBonoResultados = null
+
+    method neto() = categoria.sueldoNeto() * 1.3
+
+    method calcularSueldo() {
+        return self.neto() + self.bonoPorResultados(tipoBonoResultados)
     }
+
+    method asignarCategoria(nuevaCategoria) {
+        categoria = nuevaCategoria
+    }
+
+    method asignarBonoResultados(tipo) {
+        tipoBonoResultados = tipo
+    }
+
     method bonoPorResultados(tipoDeBono) {
-        return tipoDeBono.calcular(categoria.sueldoNeto())
+        return tipoDeBono.calcular(self.neto())
     }
-
-
 }
 // Bonos por resultados
 object porcentaje {
@@ -100,67 +104,76 @@ object cadete {
     method sueldoNeto() =  sueldoNeto 
 }
 
-object vendedor{
-    var sueldoNeto = 16000
-    var ventas = 0
-    method sueldoNeto() =  sueldoNeto 
-    method activarAumentoPorMuchasVentas(){
-        sueldoNeto = sueldoNeto * 1.25
+object vendedor {
+    var base = 16000
+    var aumentoActivo = false
+
+    method sueldoNeto() {
+        return if (aumentoActivo) base * 1.25 else base
     }
-        method desactivarAumentoPorMuchasVentas(){
-        sueldoNeto = self.sueldoNeto()
+
+    method activarAumentoPorMuchasVentas() {
+        aumentoActivo = true
     }
-    method hayMuchasVentas() {
-      if( ventas > 10){
-        self.activarAumentoPorMuchasVentas()
-      }else{
-        self.desactivarAumentoPorMuchasVentas()
-      }
+
+    method desactivarAumentoPorMuchasVentas() {
+        aumentoActivo = false
     }
 }
 
 object medioTiempo {
-    var categoria = null 
-    method sueldoNeto() =  
-  method categoriaBase(categoria) {
-     return categoria.sueldoNeto() / 2 
+    var categoria = cadete
+
+    method sueldoNeto() = categoria.sueldoNeto() / 2
+    
+    method categoriaBase(_categoria) {
+        categoria = _categoria
   }
+
 }
 
 object roque {
- var categoria = null
- var sueldo = 0
-      var tipoBonoResultados = null
- method sueldoNeto() {
-   return  28000
- }
- method sueldo() = self.sueldoNeto() + self.bonoPorResultados(tipoBonoResultados) + 9000
+    var neto = 28000
+    var tipoBonoResultados = null
+
+    method sueldoNeto() = neto
+
+    method asignarBonoResultados(tipo) {
+        tipoBonoResultados = tipo
+    }
 
     method bonoPorResultados(tipoDeBono) {
-        return tipoDeBono.calcular(categoria.sueldoNeto())
+        return tipoDeBono.calcular(self.sueldoNeto())
     }
-        
-    method asignarCategoria(nuevaCategoria) {
-       categoria = nuevaCategoria
+
+    method calcularSueldo() {
+        return self.sueldoNeto() + self.bonoPorResultados(tipoBonoResultados) + 9000
     }
 }
 object ernesto {
-     var categoria = null
-     var tipoBonoResultados = null
-     var compañero = null 
-     method sueldoNeto() {
-   return  28000
- }
- method sueldo() = self.sueldoNeto() + self.bonoPorResultados(tipoBonoResultados)
 
-     method bonoPorResultados(tipoDeBono) {
-        return tipoDeBono.calcular(categoria.sueldoNeto())
+     var tipoBonoPresentismo = null
+     var compañero = null 
+     var faltas = 0
+
+     method sueldoNeto() {
+   return  compañero.sueldoNeto()
+ }
+ method calcularSueldo() = self.sueldoNeto() + self.bonoPresentismo(tipoBonoPresentismo) 
+
+    method bonoPresentismo(tipoDeBono) {
+      return tipoDeBono.calcular(self.sueldoNeto(), faltas)
+    }
+    
+    
+    method asignarBonoPresentismo(tipo) {
+       tipoBonoPresentismo = tipo
     }
         
-    method asignarCategoria(nuevaCategoria) {
-       categoria = nuevaCategoria
-    }
         method asignarCompañero(nuevoCompañero) {
-       categoria = nuevoCompañero
+       compañero = nuevoCompañero
+    }
+        method asignarFaltas(cantidad) {
+       faltas = cantidad
     }
 }

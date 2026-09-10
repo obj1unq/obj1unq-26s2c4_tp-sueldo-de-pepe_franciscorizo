@@ -34,4 +34,25 @@ describe "Sueldo Pepe" {
 		assert.equals(23000, pepe.calcularSueldo())
 	}
 	
+	test "Segunda parte - Pepe medio tiempo, bono porcentaje y presentismo demagogico, 1 falta" {
+		medioTiempo.categoriaBase(cadete)
+		pepe.asignarCategoria(medioTiempo)
+		pepe.asignarBonoResultados(porcentaje)
+		pepe.asignarBonoPresentismo(demagogico)
+		pepe.asignarFaltas(1)
+		assert.equals(11500, pepe.calcularSueldo())
+	}
+	
+	test "Segunda parte - Roque con bono fijo" {
+		roque.asignarBonoResultados(montoFijo)
+		assert.equals(37800, roque.calcularSueldo())
+	}
+	
+	test "Segunda parte - Ernesto con compañero Pepe y ajuste" {
+		ernesto.asignarCompañero(pepe)
+		ernesto.asignarBonoPresentismo(ajuste)
+		ernesto.asignarFaltas(0)
+		assert.equals(10100, ernesto.calcularSueldo())
+	}
+	
 }
